@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8b252d">
+  <title>Peregrinação Nossa Senhora da Penha 2026</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #f8f3e9, #efe2d0);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 15px;
+      color: #333;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* Marca-d'água da imagem, visível somente no fundo externo do cartão */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("ns-penha-watermark.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: auto 92%;
+      opacity: 0.13;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 45px rgba(65, 35, 25, 0.16);
+      position: relative;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #79202a, #a83b40);
+      color: white;
+      text-align: center;
+      padding: 32px 25px;
+    }
+
+    .header .symbol { font-size: 38px; margin-bottom: 10px; }
+    .header h1 { font-size: 25px; line-height: 1.35; font-weight: 700; }
+    .header p { font-size: 14px; margin-top: 10px; opacity: .92; }
+
+    .form-content { padding: 28px 30px; }
+    .intro {
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .payment-box {
+      background: #fff8ed;
+      border: 1px solid #ead3ad;
+      border-left: 5px solid #a83b40;
+      border-radius: 12px;
+      padding: 17px;
+      margin-bottom: 24px;
+    }
+
+    .payment-title {
+      color: #79202a;
+      font-weight: 800;
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .amount {
+      font-size: 25px;
+      font-weight: 800;
+      color: #79202a;
+      margin-bottom: 10px;
+    }
+
+    .return-note {
+      font-weight: 800;
+      color: #8b252d;
+      line-height: 1.45;
+      margin: 10px 0;
+    }
+
+    .pix-line { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+    .pix-key {
+      display: inline-block;
+      font-weight: 800;
+      color: #333;
+      letter-spacing: .3px;
+    }
+
+    .form-group { margin-bottom: 19px; }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 650;
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: .2s;
+      background: #fafafa;
+    }
+
+    input:focus {
+      border-color: #92313a;
+      box-shadow: 0 0 0 3px rgba(146,49,58,.1);
+      background: #fff;
+    }
+
+    input[type="file"] { padding: 12px; cursor: pointer; }
+    .file-info { font-size: 12px; color: #888; margin-top: 7px; line-height: 1.5; }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #8b252d, #ad4245);
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(139,37,45,.25); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    #status {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 9px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    #status.success { display: block; background: #e7f6eb; color: #24743c; }
+    #status.error { display: block; background: #fdeaea; color: #a32b2b; }
+    #status.info { display: block; background: #edf3fc; color: #285b91; }
+
+    .footer {
+      text-align: center;
+      padding: 17px;
+      font-size: 12px;
+      color: #999;
+      border-top: 1px solid #eee;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 22px 12px; }
+      body::before { background-size: auto 75%; opacity: .10; }
+      .header h1 { font-size: 22px; }
+      .form-content { padding: 23px 19px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="symbol" aria-hidden="true">✝</div>
+      <h1>Peregrinação<br> Nossa Senhora da Penha 2026</h1>
+      <p>Formulário oficial de inscrição</p>
+    </header>
+
+    <main class="form-content">
+      <p class="intro">
+        Preencha os dados abaixo para realizar sua inscrição.
+        O envio do comprovante é opcional.
+      </p>
+
+      <section class="payment-box" aria-label="Informações de pagamento">
+        <div class="payment-title">Valor da inscrição</div>
+        <div class="amount">R$ 10,00</div>
+        <p class="return-note">VALOR PARA CUSTEIO DA PASSAGEM DE VOLTA.</p>
+        <p class="pix-line"><strong>Chave PIX:</strong>
+          <span class="pix-key">85991956429</span>
+        </p>
+        <p class="pix-line"><strong>Beneficiário:</strong> Antônio Marcos Rodrigues Gomes</p>
+        <p class="pix-line"><strong>Banco:</strong> Banco do Brasil</p>
+      </section>
+
+      <form id="inscricaoForm">
+        <div class="form-group">
+          <label for="nome">Nome Completo *</label>
+          <input type="text" id="nome" name="nome"
+            placeholder="Digite seu nome completo" required maxlength="150">
+        </div>
+
+        <div class="form-group">
+          <label for="paroquia">Paróquia *</label>
+          <input type="text" id="paroquia" name="paroquia"
+            placeholder="Informe sua paróquia" required maxlength="150">
+        </div>
+
+        <div class="form-group">
+          <label for="contato">Contato (WhatsApp) *</label>
+          <input type="tel" id="contato" name="contato"
+            placeholder="(00) 00000-0000" required maxlength="25">
+        </div>
+
+        <div class="form-group">
+          <label for="comprovante">Comprovante de inscrição (opcional)</label>
+          <input type="file" id="comprovante" name="comprovante"
+            accept=".pdf,.jpg,.jpeg,.png">
+          <p class="file-info">
+            Se desejar, anexe o comprovante em PDF, JPG ou PNG.
+            Tamanho máximo: 5 MB.
+          </p>
+        </div>
+
+        <button type="submit" class="btn" id="btnEnviar">Enviar Inscrição</button>
+        <div id="status" role="status" aria-live="polite"></div>
+      </form>
+    </main>
+
+    <footer class="footer">
+      Peregrinação Nossa Senhora da Penha 2026
+      <br>Que Nossa Senhora abençoe sua caminhada!
+    </footer>
+  </div>
+
+<script>
+  // Cole aqui a URL da implantação do Google Apps Script, terminada em /exec.
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzIsKUrZqQMBxm8Aqcd_TVyqyr5oOB81rWVYbbjMCQUrU3EJUKtCBffq6XREWzqyYSJxw/exec";
+
+  const form = document.getElementById("inscricaoForm");
+  const btn = document.getElementById("btnEnviar");
+  const statusBox = document.getElementById("status");
+
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value.trim();
+    const paroquia = document.getElementById("paroquia").value.trim();
+    const contato = document.getElementById("contato").value.trim();
+    const arquivo = document.getElementById("comprovante").files[0];
+
+    if (!nome || !paroquia || !contato) {
+      mostrarStatus("Preencha todos os campos obrigatórios.", "error");
+      return;
+    }
+
+    if (arquivo) {
+      const tiposPermitidos = ["application/pdf", "image/jpeg", "image/png"];
+
+      if (!tiposPermitidos.includes(arquivo.type)) {
+        mostrarStatus("Formato não permitido. Envie PDF, JPG ou PNG.", "error");
+        return;
+      }
+
+      if (arquivo.size > 5 * 1024 * 1024) {
+        mostrarStatus("O comprovante deve ter no máximo 5 MB.", "error");
+        return;
+      }
+    }
+
+    if (SCRIPT_URL.includes("COLE_AQUI")) {
+      mostrarStatus("Configure a URL do Apps Script antes de enviar.", "error");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Enviando inscrição...";
+    mostrarStatus("Enviando seus dados. Aguarde...", "info");
+
+    try {
+      const dados = { nome, paroquia, contato };
+
+      // Só converte e envia o comprovante quando um arquivo foi selecionado.
+      if (arquivo) {
+        dados.arquivo = await arquivoParaBase64(arquivo);
+        dados.nomeArquivo = arquivo.name;
+        dados.tipoArquivo = arquivo.type;
+      }
+
+      const payload = new URLSearchParams();
+      payload.append("payload", JSON.stringify(dados));
+
+      // O modo no-cors não permite ler a resposta do servidor.
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: payload
+      });
+
+      mostrarStatus(
+        "Solicitação enviada. Como a confirmação do servidor não pode ser lida pelo navegador, " +
+        "a inscrição ainda precisa ser conferida na planilha.",
+        "info"
+      );
+      form.reset();
+
+    } catch (erro) {
+      console.error(erro);
+      mostrarStatus("Não foi possível enviar. Verifique sua conexão e tente novamente.", "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Enviar Inscrição";
+    }
+  });
+
+  function arquivoParaBase64(arquivo) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = () => reject(new Error("Falha ao ler o comprovante."));
+      reader.readAsDataURL(arquivo);
+    });
+  }
+
+  function mostrarStatus(mensagem, tipo) {
+    statusBox.textContent = mensagem;
+    statusBox.className = tipo;
+  }
+</script>
+</body>
+</html>
